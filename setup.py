@@ -11,12 +11,8 @@ setup(
     version="0.1.0",
     author="Renzo Enrique Diaz Bautista",
     description=(
-        "A curated collection of dengue datasets for data analysis, "
-        "statistical modeling, and epidemiological research. "
-        "Includes bangladesh_dengue (survey dataset on dengue fever prevalence "
-        "and clinical characteristics in the Dhaka region) and "
-        "philippines_dengue (regional dataset on recorded dengue cases and "
-        "deaths in the Philippines, 2016-2020)."
+        "A curated collection of 27 open dengue datasets for data analysis, "
+        "statistical modeling, and epidemiological research."
     ),
     long_description=long_description,
     long_description_content_type="text/markdown",
@@ -67,8 +63,9 @@ setup(
     ],
     keywords=[
         "datasets", "dengue", "dengue fever", "epidemiology",
-        "public health", "Bangladesh", "Dhaka", "Philippines",
-        "spatiotemporal analysis", "data science", "statistics",
+        "public health", "disease surveillance", "climate",
+        "Bangladesh", "Brazil", "Colombia", "Indonesia", "Mexico", "Nepal",
+        "Peru", "Philippines", "Sri Lanka", "data science", "statistics",
         "machine learning", "research", "open science", "open data",
     ],
     python_requires=">=3.8",
