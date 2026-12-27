@@ -23,14 +23,24 @@ REQUIRED_FIELDS = {
 OPEN_LICENSES = {"CC BY 4.0", "CC0: Public Domain"}
 
 
+def test_datasets_is_dict():
+    assert isinstance(DATASETS, dict)
+
+
+def test_datasets_not_empty():
+    assert len(DATASETS) > 0
+
+
 def test_every_csv_is_registered():
     registered = {meta["Filename"] for meta in DATASETS.values()}
     assert registered == {path.name for path in DATA_DIR.glob("*.csv")}
 
 
 @pytest.mark.parametrize("name", DATASETS)
-def test_metadata_is_complete(name):
+def test_each_dataset_has_required_fields(name):
     meta = DATASETS[name]
+    assert isinstance(name, str)
+    assert isinstance(meta, dict)
     assert REQUIRED_FIELDS <= meta.keys()
     assert all(meta[field].strip() for field in REQUIRED_FIELDS)
     assert meta["License"] in OPEN_LICENSES
