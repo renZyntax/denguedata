@@ -22,7 +22,7 @@ setup(
         "Documentation": "https://renzyntax.github.io/denguedata/",
         "Source Code": "https://github.com/renZyntax/denguedata",
     },
-    packages=find_packages(),
+    packages=find_packages(include=["denguedata"]),
     include_package_data=True,
     package_data={
         "denguedata": [
