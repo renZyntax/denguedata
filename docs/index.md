@@ -27,9 +27,19 @@ made to it.
 
 ### Installation
 
+`denguedata` requires Python 3.8 or higher.
+
+#### From PyPI (Recommended)
+
+The easiest way to install `denguedata` is directly from PyPI:
+
+```bash
+pip install denguedata
+```
+
 #### From GitHub (Latest Development Version)
 
-`denguedata` requires Python 3.8 or higher:
+To get the latest development version with the newest changes:
 
 ```bash
 pip install git+https://github.com/renZyntax/denguedata.git

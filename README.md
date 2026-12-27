@@ -7,7 +7,13 @@ The `denguedata` package provides a curated collection of 27 open dengue dataset
 
 ## Installation
 
-You can install the development version from GitHub:
+You can install the `denguedata` package from PyPI:
+
+```bash
+pip install denguedata
+```
+
+Or get the latest development version from GitHub:
 
 ```bash
 pip install git+https://github.com/renZyntax/denguedata.git
