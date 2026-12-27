@@ -17,14 +17,14 @@ for name in names:
     print(f"  - {name}")
 
 # Load weekly dengue cases in northern Peru
-peru = dd.load_dataset("northern_peru_dengue_weekly")
+northern_peru_dengue_weekly_001 = dd.load_dataset("northern_peru_dengue_weekly")
 print("\nFirst 5 rows of 'northern_peru_dengue_weekly':")
-print(peru.head())
-print(f"\nShape: {peru.shape}")
+print(northern_peru_dengue_weekly_001.head())
+print(f"\nShape: {northern_peru_dengue_weekly_001.shape}")
 
-# Total cases per year
+# Total cases per year ("anio" is the year column)
 print("\nCases per year:")
-print(peru.groupby("anio")["casos"].sum())
+print(northern_peru_dengue_weekly_001.groupby("anio")["casos"].sum())
 
 # Check the source, license and authors before using the data
 info = dd.dataset_info("northern_peru_dengue_weekly")

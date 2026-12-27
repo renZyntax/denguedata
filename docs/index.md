@@ -7,27 +7,29 @@ analysis, statistical modeling, and epidemiological research. It includes **case
 incidence rates, climate and environmental indicators, and clinical records** from countries
 in Asia, the Americas, and the Indian Ocean.
 
-### Project Goal
+The package contains datasets related to weekly dengue cases in northern Peru, transmission
+patterns in the municipalities of Brazil, hospital records from Bangladesh, and much more from
+[Kaggle](https://www.kaggle.com/), [Mendeley Data](https://data.mendeley.com/), and
+[Zenodo](https://zenodo.org/).
 
-Open data on dengue is scattered across many pages and file formats, and its license is not
-always clear. `denguedata` brings it together so that you can start with the analysis, not
-with the search and the cleaning.
+### Philosophy
 
-Each dataset follows the same path:
+`denguedata` follows the idea of **specialized dataset packages**. Instead of searching through
+many pages and file formats, users can go directly to a thematic package where every dataset
+is about the same subject.
 
-1. It is found on [Kaggle](https://www.kaggle.com/), [Mendeley Data](https://data.mendeley.com/),
-   or [Zenodo](https://zenodo.org/).
-2. Its license is checked. Only datasets that allow redistribution are included.
-3. It is saved as a CSV file in UTF-8, with a descriptive name.
-4. Its source, license, authors, and any changes are recorded in the package.
-
-The `dataset_info` function shows this information for every dataset.
+In the case of `denguedata`, every dataset is **focused on dengue**. It is made for
+researchers, epidemiologists, data scientists, statisticians, teachers, and students. Every
+dataset has an open license, and the package records its source, its authors, and any changes
+made to it.
 
 ## Getting Started
 
 ### Installation
 
-`denguedata` requires Python 3.8 or higher. Install it from GitHub:
+#### From GitHub (Latest Development Version)
+
+`denguedata` requires Python 3.8 or higher:
 
 ```bash
 pip install git+https://github.com/renZyntax/denguedata.git
@@ -43,8 +45,12 @@ import denguedata as dd
 
 #### 2. List Available Datasets
 
+See all datasets included in the package:
+
 ```python
-print(dd.list_datasets())
+# Get list of all datasets
+datasets = dd.list_datasets()
+print(datasets)
 ```
 
 #### 3. Load a Dataset
@@ -52,18 +58,20 @@ print(dd.list_datasets())
 Load any dataset as a pandas DataFrame:
 
 ```python
+# Load northern_peru_dengue_weekly
 df = dd.load_dataset("northern_peru_dengue_weekly")
 
-# Display the first rows
+# Display first rows
 print(df.head())
 
-# Check the dimensions of the dataset
+# Check dataset dimensions
 print(f"Shape: {df.shape}")
 ```
 
 #### 4. Get Dataset Metadata
 
 ```python
+# Get the source, license, authors, and changes
 print(dd.dataset_info("northern_peru_dengue_weekly"))
 ```
 
@@ -146,6 +154,10 @@ The name in the package differs from the original file name. Use `dataset_info` 
 Some datasets have partial years, missing values, or rates instead of counts. Read the
 [notes on the data](https://github.com/renZyntax/denguedata#notes-on-the-data) before using them.
 
+> **Disclaimer:** The datasets included in `denguedata` are provided strictly for educational,
+> research, and informational purposes. For medical advice or public health decisions, always
+> consult a qualified health professional or the official health authority.
+
 #### Data Licenses
 
 Each dataset keeps its original license:
@@ -153,7 +165,3 @@ Each dataset keeps its original license:
 - 20 datasets use **CC BY 4.0**, which requires credit to the original authors.
 - 7 datasets use **CC0 (Public Domain)**.
 - The code of `denguedata` is licensed under the **MIT License**.
-
-> **Disclaimer:** The datasets are provided for educational, research, and informational
-> purposes only. They are not a substitute for official epidemiological reports or medical
-> advice.

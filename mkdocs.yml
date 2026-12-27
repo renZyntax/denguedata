@@ -11,6 +11,9 @@ theme:
     scheme: default
     primary: deep orange
     accent: amber
+markdown_extensions:
+  - pymdownx.highlight
+  - pymdownx.superfences
 nav:
   - Home: index.md
   - Examples: examples.md
