@@ -31,6 +31,8 @@ print(df.head())
 print(dd.dataset_info("northern_peru_dengue_weekly"))
 ```
 
+See the [examples](https://github.com/renZyntax/denguedata/blob/main/docs/examples.md) to answer questions with the data.
+
 ## Available Datasets
 
 | Dataset | Description | Source | License |

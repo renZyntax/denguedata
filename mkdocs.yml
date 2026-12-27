@@ -1,0 +1,16 @@
+site_name: denguedata
+site_description: A curated collection of 27 open dengue datasets for data analysis, statistical modeling, and epidemiological research in Python.
+site_author: Renzo Enrique Diaz Bautista
+repo_url: https://github.com/renZyntax/denguedata
+theme:
+  name: material
+  language: en
+  logo: assets/logo.png
+  favicon: assets/logo.png
+  palette:
+    scheme: default
+    primary: deep orange
+    accent: amber
+nav:
+  - Home: index.md
+  - Examples: examples.md

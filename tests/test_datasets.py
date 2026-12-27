@@ -46,7 +46,7 @@ def test_csv_is_readable(name):
     assert not any(str(column).startswith("Unnamed") for column in df.columns)
 
 
-@pytest.mark.parametrize("filename", ["README.md", "datasets.md"])
+@pytest.mark.parametrize("filename", ["README.md", "datasets.md", "docs/index.md"])
 def test_docs_list_every_dataset(filename):
     text = (ROOT / filename).read_text(encoding="utf-8")
     missing = [name for name in DATASETS if not re.search(rf"\b{name}\b", text)]
