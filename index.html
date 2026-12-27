@@ -775,17 +775,17 @@ made to it.</p>
 <h4 id="3-load-a-dataset">3. Load a Dataset</h4>
 <p>Load any dataset as a pandas DataFrame:</p>
 <div class="highlight"><pre><span></span><code><span class="c1"># Load northern_peru_dengue_weekly</span>
-<span class="n">df</span> <span class="o">=</span> <span class="n">dd</span><span class="o">.</span><span class="n">load_dataset</span><span class="p">(</span><span class="s2">"northern_peru_dengue_weekly"</span><span class="p">)</span>
+<span class="n">df</span> <span class="o">=</span> <span class="n">dd</span><span class="o">.</span><span class="n">load_dataset</span><span class="p">(</span><span class="s2">&quot;northern_peru_dengue_weekly&quot;</span><span class="p">)</span>
 
 <span class="c1"># Display first rows</span>
 <span class="nb">print</span><span class="p">(</span><span class="n">df</span><span class="o">.</span><span class="n">head</span><span class="p">())</span>
 
 <span class="c1"># Check dataset dimensions</span>
-<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Shape: </span><span class="si">{</span><span class="n">df</span><span class="o">.</span><span class="n">shape</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Shape: </span><span class="si">{</span><span class="n">df</span><span class="o">.</span><span class="n">shape</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
 </code></pre></div>
 <h4 id="4-get-dataset-metadata">4. Get Dataset Metadata</h4>
 <div class="highlight"><pre><span></span><code><span class="c1"># Get the source, license, authors, and changes</span>
-<span class="nb">print</span><span class="p">(</span><span class="n">dd</span><span class="o">.</span><span class="n">dataset_info</span><span class="p">(</span><span class="s2">"northern_peru_dengue_weekly"</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">dd</span><span class="o">.</span><span class="n">dataset_info</span><span class="p">(</span><span class="s2">&quot;northern_peru_dengue_weekly&quot;</span><span class="p">))</span>
 </code></pre></div>
 <p>See the <a href="examples/">examples</a> to answer questions with the data.</p>
 <h3 id="basic-concepts">Basic Concepts</h3>
