@@ -79,6 +79,7 @@ Values are kept as published by their authors, so some datasets need care:
 ## Author & Project Links
 
 - **Author:** Renzo Enrique Diaz Bautista
+- **ORCID:** [0009-0008-4339-5950](https://orcid.org/0009-0008-4339-5950)
 - **Repository:** [https://github.com/renZyntax/denguedata](https://github.com/renZyntax/denguedata)
 - **Bug Tracker:** [https://github.com/renZyntax/denguedata/issues](https://github.com/renZyntax/denguedata/issues)
 

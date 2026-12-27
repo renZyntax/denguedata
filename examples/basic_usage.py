@@ -1,7 +1,8 @@
 """
 Basic usage example for denguedata.
 
-Run:
+Run from the root of the repository:
+    pip install -e .
     python examples/basic_usage.py
 """
 
