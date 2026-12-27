@@ -342,6 +342,17 @@
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
+  <a href="#from-pypi-recommended" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        From PyPI (Recommended)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#from-github-latest-development-version" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -587,6 +598,17 @@
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
+  <a href="#from-pypi-recommended" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        From PyPI (Recommended)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#from-github-latest-development-version" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -758,8 +780,13 @@ dataset has an open license, and the package records its source, its authors, an
 made to it.</p>
 <h2 id="getting-started">Getting Started</h2>
 <h3 id="installation">Installation</h3>
+<p><code>denguedata</code> requires Python 3.8 or higher.</p>
+<h4 id="from-pypi-recommended">From PyPI (Recommended)</h4>
+<p>The easiest way to install <code>denguedata</code> is directly from PyPI:</p>
+<div class="highlight"><pre><span></span><code>pip<span class="w"> </span>install<span class="w"> </span>denguedata
+</code></pre></div>
 <h4 id="from-github-latest-development-version">From GitHub (Latest Development Version)</h4>
-<p><code>denguedata</code> requires Python 3.8 or higher:</p>
+<p>To get the latest development version with the newest changes:</p>
 <div class="highlight"><pre><span></span><code>pip<span class="w"> </span>install<span class="w"> </span>git+https://github.com/renZyntax/denguedata.git
 </code></pre></div>
 <h3 id="quick-start-tutorial">Quick Start Tutorial</h3>
@@ -775,17 +802,17 @@ made to it.</p>
 <h4 id="3-load-a-dataset">3. Load a Dataset</h4>
 <p>Load any dataset as a pandas DataFrame:</p>
 <div class="highlight"><pre><span></span><code><span class="c1"># Load northern_peru_dengue_weekly</span>
-<span class="n">df</span> <span class="o">=</span> <span class="n">dd</span><span class="o">.</span><span class="n">load_dataset</span><span class="p">(</span><span class="s2">&quot;northern_peru_dengue_weekly&quot;</span><span class="p">)</span>
+<span class="n">df</span> <span class="o">=</span> <span class="n">dd</span><span class="o">.</span><span class="n">load_dataset</span><span class="p">(</span><span class="s2">"northern_peru_dengue_weekly"</span><span class="p">)</span>
 
 <span class="c1"># Display first rows</span>
 <span class="nb">print</span><span class="p">(</span><span class="n">df</span><span class="o">.</span><span class="n">head</span><span class="p">())</span>
 
 <span class="c1"># Check dataset dimensions</span>
-<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Shape: </span><span class="si">{</span><span class="n">df</span><span class="o">.</span><span class="n">shape</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Shape: </span><span class="si">{</span><span class="n">df</span><span class="o">.</span><span class="n">shape</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
 </code></pre></div>
 <h4 id="4-get-dataset-metadata">4. Get Dataset Metadata</h4>
 <div class="highlight"><pre><span></span><code><span class="c1"># Get the source, license, authors, and changes</span>
-<span class="nb">print</span><span class="p">(</span><span class="n">dd</span><span class="o">.</span><span class="n">dataset_info</span><span class="p">(</span><span class="s2">&quot;northern_peru_dengue_weekly&quot;</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">dd</span><span class="o">.</span><span class="n">dataset_info</span><span class="p">(</span><span class="s2">"northern_peru_dengue_weekly"</span><span class="p">))</span>
 </code></pre></div>
 <p>See the <a href="examples/">examples</a> to answer questions with the data.</p>
 <h3 id="basic-concepts">Basic Concepts</h3>
