@@ -1,0 +1,931 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="A curated collection of 27 open dengue datasets for data analysis, statistical modeling, and epidemiological research in Python.">
+      
+      
+        <meta name="author" content="Renzo Enrique Diaz Bautista">
+      
+      
+        <link rel="canonical" href="https://renzyntax.github.io/denguedata/">
+      
+      
+      
+        <link rel="next" href="examples/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="assets/logo.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.3">
+    
+    
+      
+        <title>denguedata</title>
+      
+    
+    
+      <link rel="stylesheet" href="assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+    <script>__md_scope=new URL(".",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="deep-orange" data-md-color-accent="amber">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#denguedata-documentation" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="." title="denguedata" class="md-header__button md-logo" aria-label="denguedata" data-md-component="logo">
+      
+  <img src="assets/logo.png" alt="logo">
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            denguedata
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Home
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+    
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+      <div class="md-header__source">
+        <a href="https://github.com/renZyntax/denguedata" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    GitHub
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="." title="denguedata" class="md-nav__button md-logo" aria-label="denguedata" data-md-component="logo">
+      
+  <img src="assets/logo.png" alt="logo">
+
+    </a>
+    denguedata
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/renZyntax/denguedata" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    GitHub
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="." class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#welcome" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Welcome
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Welcome">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#philosophy" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Philosophy
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#getting-started" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Getting Started
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Getting Started">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#installation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Installation
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Installation">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#from-github-latest-development-version" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        From GitHub (Latest Development Version)
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#quick-start-tutorial" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Quick Start Tutorial
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Quick Start Tutorial">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#1-import-the-package" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. Import the Package
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#2-list-available-datasets" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. List Available Datasets
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#3-load-a-dataset" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. Load a Dataset
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#4-get-dataset-metadata" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. Get Dataset Metadata
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#basic-concepts" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Basic Concepts
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Basic Concepts">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#dataset-naming-convention" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Dataset Naming Convention
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#datasets-available-in-denguedata" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Datasets Available in denguedata
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#data-licenses" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Data Licenses
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="examples/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Examples
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#welcome" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Welcome
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Welcome">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#philosophy" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Philosophy
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#getting-started" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Getting Started
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Getting Started">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#installation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Installation
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Installation">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#from-github-latest-development-version" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        From GitHub (Latest Development Version)
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#quick-start-tutorial" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Quick Start Tutorial
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Quick Start Tutorial">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#1-import-the-package" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. Import the Package
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#2-list-available-datasets" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. List Available Datasets
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#3-load-a-dataset" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. Load a Dataset
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#4-get-dataset-metadata" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. Get Dataset Metadata
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#basic-concepts" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Basic Concepts
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Basic Concepts">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#dataset-naming-convention" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Dataset Naming Convention
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#datasets-available-in-denguedata" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Datasets Available in denguedata
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#data-licenses" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Data Licenses
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+  
+  
+
+
+<h1 id="denguedata-documentation">denguedata Documentation</h1>
+<h2 id="welcome">Welcome</h2>
+<p>The <code>denguedata</code> package provides a curated collection of 27 open dengue datasets for data
+analysis, statistical modeling, and epidemiological research. It includes <strong>case counts and
+incidence rates, climate and environmental indicators, and clinical records</strong> from countries
+in Asia, the Americas, and the Indian Ocean.</p>
+<p>The package contains datasets related to weekly dengue cases in northern Peru, transmission
+patterns in the municipalities of Brazil, hospital records from Bangladesh, and much more from
+<a href="https://www.kaggle.com/">Kaggle</a>, <a href="https://data.mendeley.com/">Mendeley Data</a>, and
+<a href="https://zenodo.org/">Zenodo</a>.</p>
+<h3 id="philosophy">Philosophy</h3>
+<p><code>denguedata</code> follows the idea of <strong>specialized dataset packages</strong>. Instead of searching through
+many pages and file formats, users can go directly to a thematic package where every dataset
+is about the same subject.</p>
+<p>In the case of <code>denguedata</code>, every dataset is <strong>focused on dengue</strong>. It is made for
+researchers, epidemiologists, data scientists, statisticians, teachers, and students. Every
+dataset has an open license, and the package records its source, its authors, and any changes
+made to it.</p>
+<h2 id="getting-started">Getting Started</h2>
+<h3 id="installation">Installation</h3>
+<h4 id="from-github-latest-development-version">From GitHub (Latest Development Version)</h4>
+<p><code>denguedata</code> requires Python 3.8 or higher:</p>
+<div class="highlight"><pre><span></span><code>pip<span class="w"> </span>install<span class="w"> </span>git+https://github.com/renZyntax/denguedata.git
+</code></pre></div>
+<h3 id="quick-start-tutorial">Quick Start Tutorial</h3>
+<h4 id="1-import-the-package">1. Import the Package</h4>
+<div class="highlight"><pre><span></span><code><span class="kn">import</span><span class="w"> </span><span class="nn">denguedata</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">dd</span>
+</code></pre></div>
+<h4 id="2-list-available-datasets">2. List Available Datasets</h4>
+<p>See all datasets included in the package:</p>
+<div class="highlight"><pre><span></span><code><span class="c1"># Get list of all datasets</span>
+<span class="n">datasets</span> <span class="o">=</span> <span class="n">dd</span><span class="o">.</span><span class="n">list_datasets</span><span class="p">()</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">datasets</span><span class="p">)</span>
+</code></pre></div>
+<h4 id="3-load-a-dataset">3. Load a Dataset</h4>
+<p>Load any dataset as a pandas DataFrame:</p>
+<div class="highlight"><pre><span></span><code><span class="c1"># Load northern_peru_dengue_weekly</span>
+<span class="n">df</span> <span class="o">=</span> <span class="n">dd</span><span class="o">.</span><span class="n">load_dataset</span><span class="p">(</span><span class="s2">"northern_peru_dengue_weekly"</span><span class="p">)</span>
+
+<span class="c1"># Display first rows</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">df</span><span class="o">.</span><span class="n">head</span><span class="p">())</span>
+
+<span class="c1"># Check dataset dimensions</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Shape: </span><span class="si">{</span><span class="n">df</span><span class="o">.</span><span class="n">shape</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+</code></pre></div>
+<h4 id="4-get-dataset-metadata">4. Get Dataset Metadata</h4>
+<div class="highlight"><pre><span></span><code><span class="c1"># Get the source, license, authors, and changes</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">dd</span><span class="o">.</span><span class="n">dataset_info</span><span class="p">(</span><span class="s2">"northern_peru_dengue_weekly"</span><span class="p">))</span>
+</code></pre></div>
+<p>See the <a href="examples/">examples</a> to answer questions with the data.</p>
+<h3 id="basic-concepts">Basic Concepts</h3>
+<h4 id="dataset-naming-convention">Dataset Naming Convention</h4>
+<p>All dataset names follow the same pattern:</p>
+<ul>
+<li>Lowercase with underscores: <code>cali_dengue_climate</code></li>
+<li>The place first, then the topic, and the period or frequency when needed:
+  <code>usa_dengue_weekly_2014</code></li>
+</ul>
+<p>The name in the package differs from the original file name. Use <code>dataset_info</code> to see both.</p>
+<h4 id="datasets-available-in-denguedata">Datasets Available in <code>denguedata</code></h4>
+<p><strong>Bangladesh</strong></p>
+<ul>
+<li><strong>bangladesh_dengue</strong>: Survey dataset on dengue fever prevalence and clinical characteristics in the Dhaka region of Bangladesh. (<a href="https://www.kaggle.com/datasets/kawsarahmad/dengue-dataset-bangladesh">Kaggle</a>)</li>
+<li><strong>bangladesh_dengue_annual</strong>: Annual hospitalised dengue cases, deaths and case fatality rate in Bangladesh (2000–2026, last year partial). (<a href="https://www.kaggle.com/datasets/mrmajharulislam/bangladesh-dengue-and-daily-weather-2000-2026">Kaggle</a>)</li>
+<li><strong>bangladesh_dengue_monthly</strong>: Monthly hospitalised dengue cases in Bangladesh compiled from DGHS reports (2017–2026). (<a href="https://zenodo.org/records/25099499">Zenodo</a>)</li>
+<li><strong>bangladesh_dengue_daily</strong>: Daily dengue cases with temperature, rainfall and humidity for the eight divisions of Bangladesh (2022–2025). (<a href="https://www.kaggle.com/datasets/brownsugar297/dengue-and-weather-data-bangladesh-20222025">Kaggle</a>)</li>
+<li><strong>bangladesh_dengue_division_monthly</strong>: Monthly dengue cases and deaths with climate indicators for the eight divisions of Bangladesh (2020–2025). (<a href="https://zenodo.org/records/25099499">Zenodo</a>)</li>
+<li><strong>jamalpur_dengue_hematology</strong>: Hematological profiles of 1,523 patients tested for dengue at Jamalpur General Hospital, Bangladesh (2024). (<a href="https://data.mendeley.com/datasets/6fsrsk3mb8/2">Mendeley Data</a>)</li>
+<li><strong>munshiganj_dengue_clinical</strong>: Clinical and hematological records of 1,018 patients with suspected dengue in Munshiganj, Bangladesh. (<a href="https://data.mendeley.com/datasets/673swz9tb4/1">Mendeley Data</a>)</li>
+</ul>
+<p><strong>Brazil</strong></p>
+<ul>
+<li><strong>araguaina_dengue_age_groups</strong>: Probable dengue cases, population and incidence rate by year and age group in Araguaína, Brazil (2016–2026). (<a href="https://zenodo.org/records/25205703">Zenodo</a>)</li>
+<li><strong>brazil_dengue_microregions</strong>: Annual reported dengue cases, population and incidence rate for 400 Brazilian microregions (2001–2014). (<a href="https://zenodo.org/records/3489428">Zenodo</a>)</li>
+<li><strong>brazil_dengue_patterns_2010_2019</strong>: Dengue transmission indicators and pattern classification for the 5,570 municipalities of Brazil (2010–2019). (<a href="https://zenodo.org/records/13775186">Zenodo</a>)</li>
+<li><strong>brazil_dengue_patterns_2020_2022</strong>: Dengue transmission indicators and pattern classification for the 5,570 municipalities of Brazil (2020–2022). (<a href="https://zenodo.org/records/13775186">Zenodo</a>)</li>
+<li><strong>brazil_dengue_thermal_anomalies</strong>: Dengue incidence, thermal anomalies and population data for 553 Brazilian microregions (2007–2020). (<a href="https://zenodo.org/records/10404907">Zenodo</a>)</li>
+<li><strong>campinas_dengue_climate</strong>: Monthly confirmed dengue cases with rainfall and temperature in Campinas, Brazil (1998–2014). (<a href="https://www.kaggle.com/datasets/renangomes/dengue-temperatura-e-chuvas-em-campinassp">Kaggle</a>)</li>
+</ul>
+<p><strong>Colombia</strong></p>
+<ul>
+<li><strong>cali_dengue_climate</strong>: Monthly dengue incidence with precipitation, humidity and temperature in Cali, Colombia (2015–2021). (<a href="https://zenodo.org/records/11122551">Zenodo</a>)</li>
+</ul>
+<p><strong>Indonesia</strong></p>
+<ul>
+<li><strong>central_java_dengue_tuberculosis</strong>: Annual dengue and tuberculosis indicators by regency and city in Central Java, Indonesia (2019–2023). (<a href="https://www.kaggle.com/datasets/neevvv/dengue-and-tuberculosis-dataset-2019-2023">Kaggle</a>)</li>
+<li><strong>west_java_dengue_annual</strong>: Annual dengue hemorrhagic fever cases with sanitation, housing and health service indicators for the 27 regencies and cities of West Java, Indonesia (2020–2024). (<a href="https://zenodo.org/records/24542567">Zenodo</a>)</li>
+</ul>
+<p><strong>Mexico and the United States</strong></p>
+<ul>
+<li><strong>mexico_dengue_incidence</strong>: Annual dengue incidence rates per 100,000 population for the 2,471 municipalities of Mexico (2022–2024). (<a href="https://zenodo.org/records/15336940">Zenodo</a>)</li>
+<li><strong>usa_dengue_weekly_2014</strong>: Weekly provisional counts of cryptosporidiosis, dengue fever and dengue hemorrhagic fever by reporting area in the United States (2014). (<a href="https://www.kaggle.com/datasets/wadoodali/dengue-fever-diseas-data-of-usa">Kaggle</a>)</li>
+<li><strong>usa_mexico_dengue_socioeconomic</strong>: Annual dengue cases with socio-economic, demographic and climate indicators by region in Mexico and the United States (2011–2018). (<a href="https://zenodo.org/records/4938810">Zenodo</a>)</li>
+</ul>
+<p><strong>Nepal</strong></p>
+<ul>
+<li><strong>nepal_dengue_environment</strong>: Annual dengue cases, incidence and environmental indices for the 77 districts of Nepal (2020–2023). (<a href="https://zenodo.org/records/13626906">Zenodo</a>)</li>
+</ul>
+<p><strong>Peru</strong></p>
+<ul>
+<li><strong>northern_peru_dengue_weekly</strong>: Weekly dengue cases with sea surface temperature and local climate for 17 coastal provinces of northern Peru (2000–2025). (<a href="https://zenodo.org/records/25212840">Zenodo</a>)</li>
+<li><strong>ucayali_dengue_climate</strong>: Monthly confirmed dengue cases with temperature and precipitation in three urban districts of Ucayali, Peru (2018–2023). (<a href="https://zenodo.org/records/22878866">Zenodo</a>)</li>
+</ul>
+<p><strong>Philippines</strong></p>
+<ul>
+<li><strong>philippines_dengue</strong>: Regional dataset on recorded dengue cases and deaths in the Philippines (2016–2020). (<a href="https://www.kaggle.com/datasets/vincentgupo/dengue-cases-in-the-philippines">Kaggle</a>)</li>
+<li><strong>philippines_dengue_incidence</strong>: Monthly dengue cases per 100,000 population by region in the Philippines (2008–2016). (<a href="https://www.kaggle.com/datasets/grosvenpaul/dengue-cases-in-the-philippines">Kaggle</a>)</li>
+</ul>
+<p><strong>Réunion (France)</strong></p>
+<ul>
+<li><strong>reunion_dengue_weekly</strong>: Weekly dengue cases in Réunion (2010–2018); Group.1 is the week and Group.2 the year. (<a href="https://zenodo.org/records/3724830">Zenodo</a>)</li>
+</ul>
+<p><strong>Sri Lanka</strong></p>
+<ul>
+<li><strong>sri_lanka_dengue_climate</strong>: Monthly dengue cases with temperature, precipitation and humidity by district in Sri Lanka (2019–2021). (<a href="https://www.kaggle.com/datasets/hiruranasinghe/dengue-dataset-with-weather-data-2019-2021">Kaggle</a>)</li>
+</ul>
+<p><strong>Several countries</strong></p>
+<ul>
+<li><strong>global_dengue_occurrences</strong>: Geolocated occurrences of dengue cases in 88 countries (2013–2017). (<a href="https://zenodo.org/records/4917614">Zenodo</a>)</li>
+</ul>
+<p>Some datasets have partial years, missing values, or rates instead of counts. Read the
+<a href="https://github.com/renZyntax/denguedata#notes-on-the-data">notes on the data</a> before using them.</p>
+<blockquote>
+<p><strong>Disclaimer:</strong> The datasets included in <code>denguedata</code> are provided strictly for educational,
+research, and informational purposes. For medical advice or public health decisions, always
+consult a qualified health professional or the official health authority.</p>
+</blockquote>
+<h4 id="data-licenses">Data Licenses</h4>
+<p>Each dataset keeps its original license:</p>
+<ul>
+<li>20 datasets use <strong>CC BY 4.0</strong>, which requires credit to the original authors.</li>
+<li>7 datasets use <strong>CC0 (Public Domain)</strong>.</li>
+<li>The code of <code>denguedata</code> is licensed under the <strong>MIT License</strong>.</li>
+</ul>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": ".", "features": [], "search": "assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+    
+  </body>
+</html>
