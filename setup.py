@@ -19,7 +19,7 @@ setup(
     url="https://github.com/renZyntax/denguedata",
     project_urls={
         "Bug Tracker": "https://github.com/renZyntax/denguedata/issues",
-        "Documentation": "https://github.com/renZyntax/denguedata",
+        "Documentation": "https://renzyntax.github.io/denguedata/",
         "Source Code": "https://github.com/renZyntax/denguedata",
     },
     packages=find_packages(),
