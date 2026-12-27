@@ -10,6 +10,7 @@ setup(
     name="denguedata",
     version="0.1.0",
     author="Renzo Enrique Diaz Bautista",
+    author_email="enrique.db69@gmail.com",
     description=(
         "A curated collection of 27 open dengue datasets for data analysis, "
         "statistical modeling, and epidemiological research."
